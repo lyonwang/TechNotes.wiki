@@ -1,0 +1,1 @@
+- Don't return null for functions returning collections/iterables
