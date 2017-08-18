@@ -99,3 +99,46 @@ powershell C:\ProgramData\osquery\manage-osqueryd.ps1 -install
 powershell C:\ProgramData\osquery\manage-osqueryd.ps1 -start
 ```
 
+- Stop filebeat windows service add prospector and index
+
+```yaml
+- input_type: log
+ 
+  # Paths that should be crawled and fetched. Glob based paths.
+  paths:
+    - C:\ProgramData\osquery\log\osqueryd.results.log
+    #- c:\programdata\elasticsearch\logs\*
+ 
+  # Exclude lines. A list of regular expressions to match. It drops the lines that are
+  # matching any regular expression from the list.
+  #exclude_lines: ["^DBG"]
+ 
+  # Include lines. A list of regular expressions to match. It exports the lines that are
+  # matching any regular expression from the list.
+  #include_lines: ["^ERR", "^WARN"]
+ 
+  # Exclude files. A list of regular expressions to match. Filebeat drops the files that
+  # are matching any regular expression from the list. By default, no files are dropped.
+  #exclude_files: [".gz$"]
+ 
+  # Optional additional fields. These field can be freely picked
+  # to add additional information to the crawled log files for filtering
+  fields:
+    application: osquery
+    host: UAT-Zeus-02
+    type: osquery_json
+    codec: json     
+  #  review: 1
+  json.message_key: log
+  fields_under_root: true
+
+#-------------------------- Elasticsearch output ------------------------------
+output.elasticsearch:
+  # Array of hosts to connect to.
+  hosts: ["172.20.5.61:9200", "172.20.5.62:9200"]
+  index: "others-%{+yyyy.MM.dd}"
+  indices:
+    - index: "osquery-%{+yyyy.MM.dd}"
+      when.contains:
+        type: "osquery_json"
+```
