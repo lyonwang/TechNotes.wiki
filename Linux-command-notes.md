@@ -1,4 +1,4 @@
-### Show Distribution name and version
+### How Do I Find Out My Linux Distribution name and version
 
 ```bash
 [lyonwang@UAT-Graylog ~] cat /proc/version
@@ -25,4 +25,11 @@ REDHAT_SUPPORT_PRODUCT_VERSION="7"
 CentOS Linux release 7.2.1511 (Core)
 CentOS Linux release 7.2.1511 (Core)
 
+```
+
+### How Do I Find Out My Kernel Version?
+
+```bash
+[lyonwang@UAT-Graylog ~]$ uname -a
+Linux UAT-Graylog 3.10.0-327.el7.x86_64 #1 SMP Thu Nov 19 22:10:57 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux
 ```
