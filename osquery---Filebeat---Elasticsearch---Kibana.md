@@ -142,3 +142,5 @@ output.elasticsearch:
       when.contains:
         type: "osquery_json"
 ```
+
+- Restart Filebeat windows service
