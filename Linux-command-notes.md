@@ -1,9 +1,6 @@
 ### How Do I Find Out My Linux Distribution name and version
 
 ```bash
-[lyonwang@UAT-Graylog ~] cat /proc/version
-Linux version 3.10.0-327.el7.x86_64 (builder@kbuilder.dev.centos.org) (gcc version 4.8.3 20140911 (Red Hat 4.8.3-9) (GCC) ) #1 SMP Thu Nov 19 22:10:57 UTC 2015
-
 [lyonwang@UAT-Graylog ~]$ cat /etc/*-release
 CentOS Linux release 7.2.1511 (Core)
 NAME="CentOS Linux"
@@ -32,4 +29,11 @@ CentOS Linux release 7.2.1511 (Core)
 ```bash
 [lyonwang@UAT-Graylog ~]$ uname -a
 Linux UAT-Graylog 3.10.0-327.el7.x86_64 #1 SMP Thu Nov 19 22:10:57 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux
+```
+
+### How Do I Find Out My Linux Kernel version and GCC version used to build?
+
+```bash
+[lyonwang@UAT-Graylog ~] cat /proc/version
+Linux version 3.10.0-327.el7.x86_64 (builder@kbuilder.dev.centos.org) (gcc version 4.8.3 20140911 (Red Hat 4.8.3-9) (GCC) ) #1 SMP Thu Nov 19 22:10:57 UTC 2015
 ```
