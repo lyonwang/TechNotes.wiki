@@ -1,4 +1,4 @@
-#Show Distribution name and version
+### Show Distribution name and version
 
 ```bash
 cat /proc/version
