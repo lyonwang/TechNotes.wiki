@@ -37,3 +37,9 @@ Linux UAT-Graylog 3.10.0-327.el7.x86_64 #1 SMP Thu Nov 19 22:10:57 UTC 2015 x86_
 [lyonwang@UAT-Graylog ~] cat /proc/version
 Linux version 3.10.0-327.el7.x86_64 (builder@kbuilder.dev.centos.org) (gcc version 4.8.3 20140911 (Red Hat 4.8.3-9) (GCC) ) #1 SMP Thu Nov 19 22:10:57 UTC 2015
 ```
+
+### How Do I Install Package for CentOS?
+
+```bash
+yum install perf
+```
