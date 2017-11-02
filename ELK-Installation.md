@@ -8,6 +8,7 @@ sudo systemctl start elasticsearch
 sudo systemctl enable elasticsearch.service
 ```
   5. [How To Install and Configure Elasticsearch on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-elasticsearch-on-centos-7)
+  6. [ELASTICSEARCH: LISTEN ALL NETWORK INTERFACES ON CENTOS 7](https://ismailyenigul.wordpress.com/2016/10/13/elasticsearch-listen-all-network-interfaces-on-centos-7/)
 
 # Logstash
 
