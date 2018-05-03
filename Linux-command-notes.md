@@ -43,3 +43,12 @@ Linux version 3.10.0-327.el7.x86_64 (builder@kbuilder.dev.centos.org) (gcc versi
 ```bash
 yum install perf
 ```
+
+### How CentOS 7 add user with sudo permission?
+
+```bash
+sudo adduser mynewuser
+sudo passwd mynewuser
+sudo visudo
+mynewuser ALL=(ALL) ALL
+```
