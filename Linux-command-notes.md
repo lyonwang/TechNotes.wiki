@@ -52,3 +52,57 @@ sudo passwd mynewuser
 sudo visudo
 mynewuser ALL=(ALL) ALL
 ```
+
+### How to increase centos 7 system/process(service) open file limit?
+#### System
+* check
+```bash
+sudo ulimit -a
+```
+* modify no persistent
+```bash
+sudo ulimit -HSn 102400
+```
+* modify with persistent (/etc/security/limits.conf add the following lines)
+```bash
+soft nofile 102400
+hard nofile 102400
+```
+[Increase open file limits in linux](https://www.tecmint.com/increase-set-open-file-limits-in-linux/)
+#### Process or service
+* check
+```bash
+sudo cat /proc/[process id]/limits
+or
+ls -l /proc/[process id]/fd | wc -l
+```
+* modify process
+get process id
+```bash
+sudo ps -ef | grep [process name]
+```
+modify by gdb (sudo gdb -p [process id])
+```bash
+(gdb) set $rlim = &{0ll, 0ll}
+# the number 7 here is important. (the 7th item in check step)
+(gdb) print getrlimit(7, $rlim)
+(gdb) print *$rlim
+# update the value retrieved above with getrlimit
+(gdb) set *$rlim[0] = 40960
+(gdb) print *$rlim
+(gdb) print setrlimit(7, $rlim)
+```
+modify service add LimitNOFILE (sudo vim /usr/lib/systemd/system/[service name].service) and retart service
+```bash
+[Unit]
+Description=...
+After=network.target
+
+[Service]
+Restart=always
+ExecStart=...
+LimitNOFILE=40960
+
+[Install]
+WantedBy=multi-user.target
+```
