@@ -1,32 +1,32 @@
-架構上使用 Nginx 的目的
-Test Scenario and Dev Isolation
-將 QA 第三方 Endpoint 導入開發區，區隔第三方開發與測試
-Logging & Tracking
-內外部網路存取 Access Log 集中
-Trace Log (Trace/Span)
-Application Gateway
-應用層網路存取控管 (TCP/UDP, HTTP...)
-IP 黑白名單
-Cross Origin Resource Sharing (CORS)
-安裝版本選擇
-因應現有黑白名單控管，以及後續擴展需求，選擇具有 Lua script 功能的 Openresty 版本：
+## 架構上使用 Nginx 的目的
+### Test Scenario and Dev Isolation
+- 將 QA 第三方 Endpoint 導入開發區，區隔第三方開發與測試
+### Logging & Tracking
+- 內外部網路存取 Access Log 集中
+- Trace Log (Trace/Span)
+### Application Gateway
+- 應用層網路存取控管 (TCP/UDP, HTTP...)
+- IP 黑白名單
+- Cross Origin Resource Sharing (CORS)
+## 安裝版本選擇
+- 因應現有黑白名單控管，以及後續擴展需求，選擇具有 Lua script 功能的 Openresty 版本：
 
-https://openresty.org/en/
+[Openresty](https://openresty.org/en/)
 
-https://hub.docker.com/r/openresty/openresty/
+[Openresty on Docker](https://hub.docker.com/r/openresty/openresty/)
 
-Nginx Lua Module: https://github.com/openresty/lua-nginx-module#system-environment-variable-support
+[Nginx Lua Module](https://github.com/openresty/lua-nginx-module#system-environment-variable-support)
 
-安裝步驟
-Openresty
-https://moonbingbing.gitbooks.io/openresty-best-practices/openresty/install_on_centos.html
-
+[Openresty 安裝步驟](https://moonbingbing.gitbooks.io/openresty-best-practices/openresty/install_on_centos.html)
+```bash
 sudo yum install yum-utils
 sudo yum-config-manager --add-repo https://openresty.org/package/centos/openresty.repo
 sudo yum install openresty
 sudo yum install openresty-resty
 sudo yum install openresty-opm
-Nginx.service for "systemctl start/stop/restart nginx"
+```
+- Nginx.service for "systemctl start/stop/restart nginx"
+```yaml
 [Unit]
 Description=Nginx Service For Openresty
 After=network.target
@@ -41,31 +41,39 @@ privateTmp=true
 
 [Install]
 WantedBy=multi-user.target
-Nginx config file location
+```
+
+- Nginx config file location
+```
 /usr/local/openresty/nginx/conf/nginx.conf
-opm (Openresty Package Manager)
+```
+
+- Operresty Package Manager: opm
+```bash
 sudo curl -k https://raw.githubusercontent.com/openresty/opm/master/bin/opm > /usr/local/openresty/bin/opm
 sudo chmod +x /usr/local/openresty/bin/opm
-Install IPIP Module
+```
+
+- Install IPIP Module
+```bash
 sudo opm install pintsized/lua-resty-http
 sudo opm get linsir/lua-resty-ipip # use root
+```
 
-
-黑白名單 Lua script
-參考 Source: https://github.com/linsir/lua-resty-ipip
-
+## 黑白名單 Lua script
+[Github Source](https://github.com/linsir/lua-resty-ipip)
+```
 Zeus IP 白名單： IPInfo_WhileList.csv
 Zeus 地區名單(ipip資料庫): mydata4vipday.datx
 Lua IP 白名單： ip_whitelist.csv
 Lua IP 地區黑名單: region_blacklist.csv
 Lua CORS allow 設定檔: cors_allow.list
 Lua IP 黑名單: ip_blacklist.csv
-sudo cp 1,3,4,5 to /ipip
+//sudo cp 1,3,4,5 to /ipip
+//sudo cp 2 to /usr/local/openresty/site/lualib/resty/ipip/data
+```
 
-sudo cp 2 to /usr/local/openresty/site/lualib/resty/ipip/data
-
-
-
+```yaml
 http {
 ...
     # 設定引用 ipip 函數庫路徑
@@ -375,7 +383,7 @@ http {
     }
 ...
 }
-
+```
 
 ** NOTICE log 需要在 nginx.conf 開啟才能在 error.log 中看見
 
