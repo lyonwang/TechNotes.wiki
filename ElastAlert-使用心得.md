@@ -12,7 +12,8 @@
 - Percentage Match: 在buffer_time 中匹配所设置的字段的百分比高于或低于阈值时，此规则将匹配。默认情况下为全局的buffer_time。
 
 ## Frequency: 頻率超過某個值後告警的寫法
-```
+
+```yml
 es_host: elasticsearch
 es_port: 9200
 name: Example rule
@@ -34,8 +35,9 @@ alert:
 [【Elastalert】告警模式之spike配置详解实例](https://blog.csdn.net/Gamer_gyt/article/details/53381279)
 
 ## Flatline: 數值低於設定值後告警
-```
-es_host: 192.168.1.1
+
+```yml
+es_host: elasticsearch
 es_port: 9200
 name: Heartbeat Alert
 type: flatline
@@ -60,4 +62,18 @@ smtp_host: smtp.xxx.com
 smtp_ssl: false
 smtp_port: 587
 is_enabled: false
+```
+
+## [Filter](https://elastalert.readthedocs.io/en/latest/recipes/writing_filters.html)
+### filter： 模糊比對
+
+```yml
+filter:
+- query:
+    query_string:
+      query: "username: bob"  #搜尋 username 欄位 有 bob 的資料
+- query:
+    query_string:
+      query: "_type: login_logs"  # 搜尋 _type 欄位有 login_logs 的資料
+# 這兩個搜尋條件會以 AND 的方式進行搜尋
 ```
