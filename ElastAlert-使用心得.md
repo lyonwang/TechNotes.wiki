@@ -236,3 +236,22 @@ Please make sure from_addr: "xxx@xxx.com" this value , it can't be "xxx" only.
 user: xxx@xxx.com
 password: xxxxxxxxxx
 ```
+
+## 測試 rules
+
+- The command of testing your rule(no alert) . [Reference page](https://elastalert.readthedocs.io/en/latest/running_elastalert.html#testing-your-rule):
+
+```bash
+elastalert-test-rule /opt/elastalert/rules/example_frequency.yaml
+```
+或者
+```bash
+elastalert-test-rule --config /opt/elastalert/config.yaml /opt/elastalert/rules/example_frequency.yaml
+```
+
+- if you want try the really trigger and alert. Try this command:
+
+```bash
+python -m elastalert.elastalert --verbose --rule /opt/elastalert/rules/example_frequency.yaml --config /opt/elastalert/config.yaml
+```
+
