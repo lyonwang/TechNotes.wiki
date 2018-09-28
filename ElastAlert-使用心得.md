@@ -77,3 +77,162 @@ filter:
       query: "_type: login_logs"  # 搜尋 _type 欄位有 login_logs 的資料
 # 這兩個搜尋條件會以 AND 的方式進行搜尋
 ```
+
+```yml
+filter:
+- query:
+    query_string:
+      query: "username: bob"  #搜尋 username 欄位 有 bob 的資料
+      query: "_type: login_logs"  # 搜尋 _type 欄位有 login_logs 的資料
+#經過測試後， 發現寫在一起也有作用
+```
+
+### term: 精準比對
+
+```yml
+filter
+- term:
+    name_field: "bob"  # 搜尋 name_field這個欄位值是bob的資料
+- term:
+    _type: "login_logs" #搜尋 _type 這個欄位值是 login_logs 的資料
+```
+
+不過 term 的用法不支援 多欄位寫在一起，所以不能用以下的寫法， 會發生錯誤。
+
+```yml
+filter
+- term:
+    name_field: "bob"  # 搜尋 name_field這個欄位值是bob的資料
+    _type: "login_logs" #搜尋 _type 這個欄位值是 login_logs 的資料
+```
+
+若真要多個欄位寫在一起，需改用 terms
+
+### terms: 
+
+```yml
+filter:
+- terms:
+    field: ["value1", "value2"]
+```
+
+```yml
+filter:
+- terms:
+    fieldX: ["value1", "value2"]
+    fieldY: ["something", "something_else"]
+    fieldZ: ["foo", "bar", "baz"]
+    minimum_should_match: 2
+#範例雖然這麼寫， 但測試的結果發現，一次只能寫一行，多行就ERROR了，而且     minimum_should_match: 2 也沒有被支援
+```
+
+### wildcard
+
+```yml
+filter:
+- query:
+    wildcard:
+      field: "foo*bar"
+
+#須注意每個階層的縮排，縮排若不正確會出錯。
+```
+
+### Range
+
+```yml
+filter:
+- range:
+    status_code:
+      from: 500
+      to: 599
+# 數值型態的欄位可用區間範圍來搜尋
+```
+
+### Negation, and, or的用法
+
+```yml
+filter:
+- or:
+    - term:
+        field: "value"
+    - wildcard:
+        field: "foo*bar"
+    - and:
+        - not:
+            term:
+              field: "value"
+        - not:
+            term:
+              _type: "something"
+```
+
+### Alert
+
+- we can set multip alerts. 
+
+- The slack and email notify setting config as below. 
+
+```yml
+es_host: elasticsearch
+es_port: 9200
+name: Example rule
+type: frequency
+index: filebeat-*
+num_events: 3
+timeframe:
+    minutes: 1
+realert:
+    minutes: 1
+filter:
+- term:
+    prospector.type: "log"
+alert:
+- "email"
+- "slack"
+email:
+- "michaelchen@xxx.com"
+from_addr: "xxx@xxx.com"
+email_add_domain: "@xxx.com"
+smtp_auth_file: ../smtp_auth_file.yaml
+smtp_host: smtp.xxx.com
+smtp_port: 587
+slack:
+slack_webhook_url: "https://hooks.slack.com/services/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"6c"
+```
+
+- The Email notify setting config as below: [Reference Page](https://elastalert.readthedocs.io/en/latest/ruletypes.html#email).
+
+```yml
+es_host: elasticsearch
+es_port: 9200
+name: Example rule
+type: frequency
+index: filebeat-*
+num_events: 3
+timeframe:
+    minutes: 1
+realert:
+    minutes: 1
+filter:
+- term:
+    prospector.type: "log"
+alert:
+- "email"
+email:
+- "xxx@xxx.com"
+from_addr: "xxx@xxx.com"
+email_add_domain: "@xxx.com"
+smtp_auth_file: ../smtp_auth_file.yaml
+smtp_host: smtp.xxx.com
+smtp_ssl: false
+smtp_port: 587
+```
+
+Please make sure from_addr: "xxx@xxx.com" this value , it can't be "xxx" only.
+
+- The content of stmp_auth_file.yaml  [Reference](https://github.com/manankalra/elastalert-tutorial/blob/master/configurations/smtp_auth_file.yaml)
+
+```yml
+user: xxx@xxx.com
+password: xxxxxxxxxx
+```
