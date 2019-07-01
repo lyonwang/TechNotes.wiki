@@ -44,7 +44,7 @@ $ docker-compose version
 ```bash
 sudo docker run -d \
     -e GITLAB_OMNIBUS_CONFIG="external_url 'http://192.168.10.51/'; gitlab_rails['lfs_enabled'] = true;gitlab_rails['gitlab_shell_ssh_port'] = 822" \
-    -p 8443:443 -p 880:80 -p 822:22 \
+    -p 8443:8443 -p 880:880 -p 822:822 \
     --name gitlab \
     --restart always \
     -v /srv/gitlab/config:/etc/gitlab \
