@@ -43,7 +43,7 @@ ngx_devel_kit-0.3.0
 ```sh
 $ yum install readline-devel pcre-devel openssl-devel 
 ```
-## 注意：重新编译 Nginx 二进制，Nginx 需要停止重启。而普通配置更新则 reload 即可：
+## 注意：重新编译 Nginx 二进制，Nginx 需要停止重启。而普通配置更新则 reload 即可：(因本文是用動態模組方式安裝，只須重載即可，不需停止)
 ```sh
 $ sudo systemctl stop nginx
 或者
