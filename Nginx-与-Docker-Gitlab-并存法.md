@@ -1,7 +1,7 @@
 # Gitlab
 ```sh
 sudo docker run -d \
-                -e GITLAB_OMNIBUS_CONFIG="external_url 'http://172.17.0.3/'; gitlab_rails['lfs_enabled'] = true;gitlab_rails['gitlab_shell_ssh_port'] = 822" \
+                -e GITLAB_OMNIBUS_CONFIG="external_url 'http://192.168.10.51:880/'; gitlab_rails['lfs_enabled'] = true;gitlab_rails['gitlab_shell_ssh_port'] = 822" \
                 --ip 172.17.0.3 \
                 --name gitlab \
                 --restart always \
