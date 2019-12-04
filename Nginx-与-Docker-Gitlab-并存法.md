@@ -11,17 +11,14 @@ sudo docker run -d \
                 gitlab/gitlab-ce:latest
 ```
 
-# Nginx config
+# Nginx.conf
 ```config
-server {
-    listen       880;  #我的gitlab一般使用880端口访问
-    server_name  192.168.10.51;
-
-    location / {
-        root  html;
-        index index.html index.htm;
-        proxy_pass http://172.17.0.3; #这里与前面设置过的端口一致
+http {
+...
+    upstream 192.168.10.51 {
+        server 172.17.0.3:880;
     }
+...
 }
 ```
 
