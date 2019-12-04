@@ -11,7 +11,7 @@ sudo docker run -d \
                 gitlab/gitlab-ce:latest
 ```
 # 更改gitlab clone的external_url
-## 更改/opt/gitlab/embedded/service/gitlab-rails/config/gitlab.yml
+## 更改/opt/gitlab/embedded/service/gitlab-rails/config/gitlab.yml (注意: 要設定成外部存取 IP 與 port)
 ```yml
   # 1. GitLab app settings
   # ==========================
@@ -19,8 +19,8 @@ sudo docker run -d \
   ## GitLab settings
   gitlab:
     ## Web server settings (note: host is the FQDN, do not include http://)
-    host: 10.119.116.160
-    port: 8181
+    host: 192.168.10.51
+    port: 880
     https: false
 ```
 ## 重啟 gitlab docker container
@@ -29,7 +29,7 @@ sudo docker rm -f gitlab
 執行第一步 gitlab docker container
 ```
 
-# 外部 /etc/nginx/nginx.conf
+# 外部 /etc/nginx/nginx.conf (Gitlab Docker Container 內部 IP 172.17.0.3 port 880)
 ```config
 http {
 ...
