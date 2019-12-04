@@ -10,6 +10,14 @@ sudo docker run -d \
                 -v /srv/gitlab/data:/var/opt/gitlab \
                 gitlab/gitlab-ce:latest
 ```
+# 更改內部 nginx 設定: /var/opt/gitlab/nginx/conf/gitlab-http.conf
+```yml
+...
+server {
+  listen *:880;
+...
+```
+
 # 更改gitlab clone的external_url
 ## 更改/opt/gitlab/embedded/service/gitlab-rails/config/gitlab.yml (注意: 要設定成外部存取 IP 與 port)
 ```yml
