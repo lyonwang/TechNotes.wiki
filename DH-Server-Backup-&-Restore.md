@@ -1,4 +1,6 @@
-#
+# 站台还原
+## 安装 dotnet framework 7.2
+## 安装 dotnet-runtime-2.1.15-win-x64.exe
 ## 还原 IIS
 ### 安装 IIS (很重要：管理服务一定要先安装)
 ### 安装 Web Deploy 3.6 (很重要：务必完整安装)
