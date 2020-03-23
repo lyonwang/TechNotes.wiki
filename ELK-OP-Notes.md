@@ -1,0 +1,45 @@
+# Elasticsearch
+## List Indices of Elasticsearch
+```
+http://192.168.10.51:9200/_cat/indices
+```
+## Delete Index
+```
+curl -XDELETE http://192.168.10.51:9200/nginx-access-2020.03.23
+```
+
+
+# Filebeat
+## log tracking folder (delete for retrieve again)
+```
+C:\ProgramData\filebeat
+```
+## filebeat.yml sample
+```yml
+filebeat.prospectors:
+- type: log
+  enabled: true
+  paths:
+    - D:\Nginx\Logs\access.log
+  fields:
+    service: nginx
+    host: DevApp
+    category: nginx-access
+  fields_under_root: true
+- type: log
+  enabled: true
+  paths:
+    - D:\Nginx\Logs\error.log
+  fields:
+    service: nginx
+    host: DevApp
+    category: nginx-error
+  fields_under_root: true
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  path: ${path.config}/modules.d/*.yml
+setup.template.settings:
+  index.number_of_shards: 3
+output.logstash:
+  hosts: ["192.168.10.51:5044"]
+```
