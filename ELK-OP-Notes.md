@@ -68,3 +68,55 @@ output.logstash:
 ```
 
 # Logstach
+## main.conf
+```
+input {
+  beats {
+    # The port to listen on for filebeat connections.
+    port => 5044
+  }
+}
+
+filter {
+  if [category] == "nginx-access" {
+    grok {
+      match => ["message", "%{IP:remoteip} - %{DATA:remoteuser} \[%{HTTPDATE:timelocal}\] \"%{DATA:request}\" %{NUMBER:serverport} %{NUMBER:httpstatus} %{NUMBER:bytesent} \[%{DATA:contenttype}\] \[%{DATA:requestbody}\] \"%{DATA:httpreferer}\" \"%{DATA:useragent}\" \"%{DATA:xforwardedfor}\""]
+      remove_field => "message"
+    }
+
+    date {
+      match => [ "timelocal", "dd/MMM/YYYY:H:m:s Z" ]
+      timezone => "Etc/UTC"
+      remove_field => "timelocal"
+    }
+
+    geoip {
+      source => "remoteip"
+    }
+
+    mutate {
+      remove_field => [ "build", "beat", "input_type", "offset", "source", "type" ]
+      remove_tag => "beats_input_codec_plain_applied"
+    }
+  } else if [category] == "nginx-error" {
+    elasticsearch {
+      hosts => ["192.168.10.51:9200"]
+      index => "nginx-error-%{+yyyy.MM.dd}"
+    }
+  }
+}
+ 
+output {
+  if [category] == "nginx-access" {
+    elasticsearch {
+      hosts => ["192.168.10.51:9200"]
+      index => "nginx-access-%{+yyyy.MM.dd}"
+    }
+  } else if [category] == "nginx-error" {
+    elasticsearch {
+      hosts => ["192.168.10.51:9200"]
+      index => "nginx-error-%{+yyyy.MM.dd}"
+    }
+  }
+}
+```
