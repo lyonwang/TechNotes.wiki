@@ -7,7 +7,30 @@ http://192.168.10.51:9200/_cat/indices
 ```
 curl -XDELETE http://192.168.10.51:9200/nginx-access-2020.03.23
 ```
-
+## 解决 Kibana Visulaize: Geo Coordinates => geo_point 问题
+### 准备 template 檔 (nginx.json)
+```json
+{
+    "template": "nginx-access-*",
+    "mappings": {
+        "_default_": {
+            "properties": {
+                "geoip": {
+                    "properties": {
+                        "location": {
+                            "type": "geo_point"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+### PUT Template to Elasticsearch
+```
+curl -XPUT -H'Content-Type:application/json' -d @nginx.json 'http://192.168.10.51:9200/_template/nginx-access?pretty=true'
+```
 
 # Filebeat
 ## log tracking folder (delete for retrieve again)
@@ -43,3 +66,5 @@ setup.template.settings:
 output.logstash:
   hosts: ["192.168.10.51:5044"]
 ```
+
+# Logstach
