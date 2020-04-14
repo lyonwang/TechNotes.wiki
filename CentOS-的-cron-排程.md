@@ -47,3 +47,9 @@ sudo crontab -e
 
 /var/log/cron-20200412 旧记录
 ```
+
+## 验证排程
+
+[CRON Tester](http://cron.schlitt.info/)
+
+[cron.guru](https://crontab.guru/)
