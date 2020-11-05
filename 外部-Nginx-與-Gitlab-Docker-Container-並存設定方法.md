@@ -18,8 +18,8 @@ server {
 ...
 ```
 
-# 更改gitlab clone的external_url (2020-11-05 更新 ==> 不需要)
-## 更改/opt/gitlab/embedded/service/gitlab-rails/config/gitlab.yml (注意: 要設定成外部存取 IP 與 port)
+# 更改gitlab clone的external_url
+## 更改/opt/gitlab/embedded/service/gitlab-rails/config/gitlab.yml (注意: 要設定成外部存取 IP 與 port， 2020-11-05 更新 ==> 不需要)
 ```yml
   # 1. GitLab app settings
   # ==========================
