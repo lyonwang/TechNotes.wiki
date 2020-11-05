@@ -10,7 +10,7 @@ sudo docker run -d \
                 -v /srv/gitlab/data:/var/opt/gitlab \
                 gitlab/gitlab-ce:latest
 ```
-# 更改 Gitlab Docker Container 內部 nginx 設定: /var/opt/gitlab/nginx/conf/gitlab-http.conf
+# 更改 Gitlab Docker Container 內部 nginx 設定: /srv/gitlab/data//nginx/conf/gitlab-http.conf
 ```yml
 ...
 server {
