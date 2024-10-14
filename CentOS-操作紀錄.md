@@ -1,3 +1,9 @@
+# linux 發行版本
+
+```
+sudo cat /etc/os-release
+```
+
 # Create Sudo user
 - wheel group for suder
 ```bash
